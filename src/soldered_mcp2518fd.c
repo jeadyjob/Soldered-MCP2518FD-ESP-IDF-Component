@@ -905,8 +905,8 @@ static int8_t mcp_bit_time_configure_nominal(mcp2518fd_t *dev)
     ciNbtcfg.word = canControlResetValues[cREGADDR_CiNBTCFG / 4];
 
     ciNbtcfg.bF.BRP = dev->bit_rate_prescaler - 1;
-    ciNbtcfg.bF.TSEG1 = dev->arbitration_phase_segment1;
-    ciNbtcfg.bF.TSEG2 = dev->arbitration_phase_segment2;
+    ciNbtcfg.bF.TSEG1 = dev->arbitration_phase_segment1 - 1;
+    ciNbtcfg.bF.TSEG2 = dev->arbitration_phase_segment2 - 1;
     ciNbtcfg.bF.SJW = dev->arbitration_sjw - 1;
 
     err = mcp_write_word(dev, cREGADDR_CiNBTCFG, ciNbtcfg.word);
